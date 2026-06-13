@@ -1,0 +1,12 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [canary]
+jobs:
+  ci:
+    uses: scaleupventures01/shared-workflows/.github/workflows/python-ci.yml@v1
+    secrets: inherit
+    with:
+      python-version: "3.12"
+      lint-blocking: false
